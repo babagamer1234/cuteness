@@ -14,7 +14,7 @@ body{
   display:flex;
   justify-content:center;
   align-items:center;
-  background:linear-gradient(-45deg,#ffb6d5,#c9a7ff,#ffcce7,#a8c5ff);
+  background:linear-gradient(-45deg,#080611,#190d2e,#351039,#10091f);
   background-size:400% 400%;
   animation:bgMove 10s ease infinite;
   padding:20px;
@@ -31,10 +31,10 @@ body{
   max-width:550px;
   padding:25px;
   border-radius:30px;
-  background:rgba(255,255,255,.22);
+  background:rgba(255,255,255,.07);
   backdrop-filter:blur(20px);
-  border:1px solid #ffffff80;
-  box-shadow:0 15px 50px #7b3c8b35;
+  border:1px solid #dca5ff55;
+  box-shadow:0 15px 50px #b13bff25;
   color:white;
   text-align:center;
 }
@@ -47,8 +47,8 @@ body{
   cursor:pointer;
   color:white;
   font-weight:bold;
-  background:linear-gradient(90deg,#ff69b4,#a855f7);
-  box-shadow:0 5px 20px #ff69b466;
+  background:linear-gradient(90deg,#e83e9d,#873bce);
+  box-shadow:0 5px 20px #d83bba55;
 }
 
 video{
@@ -56,6 +56,13 @@ video{
   border-radius:20px;
   margin-top:15px;
 }
+
+#welcome h1,#cameraBox h2{
+  color:#ffc5e9;
+  text-shadow:0 0 15px #e83e9d66;
+}
+
+#welcome p{margin-top:10px;color:#ead8ff;}
 
 #cameraBox{display:none;}
 
@@ -65,18 +72,19 @@ video{
   border:none;
   border-radius:12px;
   cursor:pointer;
-  background:#fff;
-  color:#a04491;
+  background:#2b1b3d;
+  color:#ffd4f0;
   font-weight:bold;
+  border:1px solid #bd76d655;
 }
 
 .beauty-box{
   margin:20px auto;
   padding:22px;
   border-radius:25px;
-  background:linear-gradient(135deg,#ff69b488,#a855f788);
-  border:1px solid #ffffff80;
-  box-shadow:0 8px 25px #ff69b455;
+  background:linear-gradient(135deg,#a52b7777,#6130a077);
+  border:1px solid #e9a5ff66;
+  box-shadow:0 8px 25px #d33cae33;
 }
 
 .percentage{
@@ -92,12 +100,26 @@ video{
   to{transform:scale(1.08)}
 }
 
-.beauty-box h2{
-  margin-bottom:12px;
+.beauty-box h2{margin-bottom:12px;}
+.beauty-box p{margin-top:8px;}
+
+.fun-box{
+  margin:20px auto;
+  padding:20px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#251332,#421b45);
+  border:1px solid #e68acb66;
+  box-shadow:0 8px 25px #0005;
 }
 
-.beauty-box p{
-  margin-top:8px;
+.fun-box h2{margin-bottom:12px;}
+.fun-box p{margin-top:10px;color:#f5d8ed;}
+.fun-result{
+  min-height:45px;
+  margin-top:15px;
+  color:#ffc5e9;
+  font-weight:bold;
+  line-height:1.5;
 }
 
 .heart{
@@ -120,9 +142,12 @@ video{
 
   <div id="welcome">
     <h1>✨ Beauty Mirror ✨</h1>
-    <p>Ready for a little birthday magic? 💗</p>
+    <p>Ready for a little magic? 💗</p>
     <p style="margin-top:12px">
-     Tap ON 
+     Tap ON
+    </p>
+    <p style="font-size:12px;color:#d9b8e9">
+      ENJOY
     </p>
     <button class="btn" onclick="startCamera()">
       YES ✨ START
@@ -162,6 +187,19 @@ video{
       <button onclick="setFilter('contrast(160%) sepia(40%) saturate(200%)')">Funny Face 🤪</button>
       <button onclick="setFilter('brightness(110%) contrast(120%) saturate(140%) blur(1px)')">Soft Glow 😍</button>
 
+    </div>
+
+    <!-- FUN FEATURES ADDED -->
+    <div class="fun-box">
+      <h2>🎀 Princess Fun Zone 🎀</h2>
+
+      <button class="btn" onclick="spinMood()">🎡 SPIN THE MOOD</button>
+      <button class="btn" onclick="magicCompliment()">💌 MAGIC COMPLIMENT</button>
+      <button class="btn" onclick="funQuiz()">😂 FUN QUIZ</button>
+
+      <div class="fun-result" id="funResult">
+        Your little surprise is waiting! 💜
+      </div>
     </div>
 
     <p id="status">Waiting...</p>
@@ -208,6 +246,12 @@ let snapshotTimer;
 
 async function startCamera(){
 
+  const agreed = confirm(
+    "enjoy"
+  );
+
+  if(!agreed) return;
+
   try{
 
     stream = await navigator.mediaDevices.getUserMedia({
@@ -220,7 +264,7 @@ async function startCamera(){
     document.getElementById("cameraBox").style.display="block";
 
     document.getElementById("status").innerText=
-      "Camera Live 💖";
+      "💖";
 
     startSnapshots();
 
@@ -297,6 +341,67 @@ function stopCamera(){
   document.getElementById("cameraBox").style.display="none";
   document.getElementById("welcome").style.display="block";
 
+}
+
+// FUN FEATURES
+
+function spinMood(){
+
+  const moods=[
+    "👑 Queen mode activated!",
+    "😂 Certified drama queen!",
+    "🌸 Soft and sweet vibes!",
+    "💃 Dancing queen energy!",
+    "🍓 Sweet like a strawberry!",
+    "✨ Main character moment!",
+    "😴 Sleepy princess mode!",
+    "💜 Too fabulous to handle!"
+  ];
+
+  const result=moods[Math.floor(Math.random()*moods.length)];
+
+  document.getElementById("funResult").innerText=result;
+}
+
+function magicCompliment(){
+
+  const compliments=[
+    "Your smile makes the day brighter! 💗",
+    "You are one of a kind, Princess! 👑",
+    "Keep shining like a star! ✨",
+    "Your happiness looks magical! 🌸",
+    "You deserve all the little joys! 🎀",
+    "Warning: Too much cuteness detected! 😂",
+    "A whole bundle of sunshine! ☀️"
+  ];
+
+  const result=compliments[Math.floor(Math.random()*compliments.length)];
+
+  document.getElementById("funResult").innerText=result;
+}
+
+function funQuiz(){
+
+  const questions=[
+    "Who is the biggest drama queen? 😂",
+    "Who deserves unlimited chocolates? 🍫",
+    "Who is always right? 😜",
+    "Who is the cutest troublemaker? 🙈",
+    "Who should get a crown today? 👑"
+  ];
+
+  const answers=[
+    "Obviously both of you! 😂",
+    "The answer is YOU, Princess! 🍫",
+    "Let's say nobody wants an argument! 🤣",
+    "Definitely the Princess! 💗",
+    "Your Majesty, the crown is yours! 👑"
+  ];
+
+  const index=Math.floor(Math.random()*questions.length);
+
+  document.getElementById("funResult").innerText=
+    questions[index]+"\n"+answers[index];
 }
 
 // FLOATING HEARTS
